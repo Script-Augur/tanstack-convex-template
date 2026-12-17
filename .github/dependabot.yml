@@ -2,21 +2,17 @@ version: 2
 # NPM_TOKEN must exist as a Dependabot secret (a PAT with read:packages):
 # GitHub Packages always needs a token, and Dependabot's PR runs only see Dependabot secrets.
 registries:
-  # Keeps npmjs the default; without it Dependabot sends every package to GitHub Packages, which has stale copies.
-  npmjs:
-    type: npm-registry
-    url: https://registry.npmjs.org
-    replaces-base: true
   script-augur:
     type: npm-registry
     url: https://npm.pkg.github.com
     token: ${{secrets.NPM_TOKEN}}
+    # Only this scope goes to GitHub Packages; everything else stays on npmjs, where its copies are current.
+    scope: '@script-augur'
 updates:
   # Shared @script-augur/* configs, in one weekly PR.
   - package-ecosystem: npm
     directory: /
     registries:
-      - npmjs
       - script-augur
     schedule:
       interval: weekly
