@@ -1,0 +1,24 @@
+version: 2
+# NPM_TOKEN must exist as a Dependabot secret (a PAT with read:packages):
+# GitHub Packages always needs a token, and Dependabot's PR runs only see Dependabot secrets.
+registries:
+  script-augur:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token: ${{secrets.NPM_TOKEN}}
+updates:
+  # Shared @script-augur/* configs, in one weekly PR.
+  - package-ecosystem: npm
+    directory: /
+    registries:
+      - script-augur
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: '@script-augur/*'
+    groups:
+      script-augur:
+        patterns:
+          - '@script-augur/*'
+    commit-message:
+      prefix: chore
