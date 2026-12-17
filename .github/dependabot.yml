@@ -18,6 +18,11 @@ updates:
       interval: weekly
     allow:
       - dependency-name: '@script-augur/*'
+    # Our own packages show up as soon as they're published; GitHub otherwise waits 3 days.
+    cooldown:
+      default-days: 3
+      exclude:
+        - '@script-augur/*'
     groups:
       script-augur:
         patterns:
