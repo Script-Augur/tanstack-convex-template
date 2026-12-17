@@ -28,6 +28,28 @@ pnpm exec convex dev   # generates convex/_generated
 pnpm dev
 ```
 
+The new app inherits the template's changelog: delete `CHANGELOG.md` and any `.changeset/*.md` except `README.md`, and set `version` in `package.json` back to `0.0.0`.
+
+## Changesets
+
+Every PR adds a changeset, and CI fails one without it, so `CHANGELOG.md` shows how the app changed without reading every PR:
+
+```bash
+pnpm changeset   # pick patch / minor / major, then write what changed for someone reading the changelog
+```
+
+Or add `.changeset/<any-name>.md` by hand:
+
+```md
+---
+'<package name>': patch
+---
+
+What changed, for someone reading the changelog.
+```
+
+Run `pnpm changeset version` to fold pending changesets into `CHANGELOG.md` and bump `version`.
+
 ## UI registry
 
 ```bash

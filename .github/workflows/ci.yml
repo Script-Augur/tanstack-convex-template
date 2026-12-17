@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # changeset status diffs against the base branch
 
       # Vendored copy of Script-Augur/packages/.github/actions/setup-script-augur.
       # Public workflows cannot `uses:` actions from another private repo; keep a
@@ -29,6 +31,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - run: pnpm install --frozen-lockfile
+
+      # Every PR records what it changed in CHANGELOG.md. Dependabot's bumps are exempt.
+      - name: Require a changeset
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: node .github/scripts/require-changeset.mjs
 
       - run: pnpm typecheck
 
