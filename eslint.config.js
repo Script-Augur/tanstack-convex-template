@@ -10,6 +10,7 @@ export default createScriptAugurEslintConfig({
   convexConfigs: convexPlugin.configs.recommended,
   reactPlugin,
   aliasPattern: '@/**',
+  tailwind: { entryPoint: 'src/styles.css' },
   ignores: [
     '.output/**',
     '.sa-packages/**',
